@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner with Fi | GPS Smart Collars for Dogs</title>
+  <meta name="description" content="Become a Fi partner. Whether you're a veterinarian, retailer, or wholesale distributor, we'd love to work with you.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --fi-yellow: #FFFA01;
+      --fi-black: #000000;
+      --fi-silver: #A7A8AA;
+      --fi-red: #CB333B;
+      --fi-green: #009A44;
+      --fi-blue: #0085CA;
+      --bg: #FAFAFA;
+      --bg-secondary: #F0F0F0;
+      --surface: #FFFFFF;
+      --border: #E0E0E0;
+      --text: #000000;
+      --text-secondary: #555555;
+      --text-muted: #888888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Messina Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 400;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* === HERO === */
+    .hero {
+      background: var(--fi-black);
+      color: #FFFFFF;
+      padding: 80px 24px 60px;
+      text-align: center;
+    }
+
+    .hero-logo {
+      margin-bottom: 24px;
+    }
+
+    .hero-logo img {
+      height: 60px;
+      width: auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--fi-yellow);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--fi-silver);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* === FORM CONTAINER === */
+    .form-section {
+      max-width: 640px;
+      margin: -32px auto 80px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 40px 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    @media (max-width: 480px) {
+      .form-card { padding: 28px 20px; }
+    }
+
+    /* === FORM ELEMENTS === */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    label .required {
+      color: var(--fi-red);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--fi-black);
+      box-shadow: 0 0 0 3px rgba(255, 250, 1, 0.3);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* === CONDITIONAL SECTIONS === */
+    .conditional-section {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.3s ease;
+      margin-bottom: 0;
+    }
+
+    .conditional-section.active {
+      max-height: 600px;
+      opacity: 1;
+      margin-bottom: 8px;
+    }
+
+    .conditional-section .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* === RADIO GROUP === */
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 8px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .radio-group label:hover {
+      border-color: var(--fi-black);
+    }
+
+    .radio-group input[type="radio"] {
+      width: auto;
+      accent-color: var(--fi-black);
+    }
+
+    .radio-group input[type="radio"]:checked + span {
+      font-weight: 600;
+    }
+
+    .radio-group label:has(input:checked) {
+      border-color: var(--fi-black);
+      background: var(--fi-yellow);
+    }
+
+    /* === SUBMIT BUTTON === */
+    .submit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 32px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--fi-black);
+      background: var(--fi-yellow);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      margin-top: 8px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(255, 250, 1, 0.4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* === SPINNER === */
+    .spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid rgba(0,0,0,0.15);
+      border-top-color: var(--fi-black);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    .submit-btn.loading .spinner { display: block; }
+    .submit-btn.loading .btn-text { display: none; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* === SUCCESS / ERROR === */
+    .form-status {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .form-status.visible { display: block; }
+
+    .form-status .icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .form-status h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .form-status p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--fi-black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--fi-yellow);
+      stroke-width: 3;
+      fill: none;
+      stroke-dasharray: 50;
+      stroke-dashoffset: 50;
+      animation: drawCheck 0.5s ease 0.3s forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .error-status .retry-btn {
+      margin-top: 16px;
+      padding: 10px 24px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--fi-black);
+      background: var(--fi-yellow);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* === FOOTER === */
+    .footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-logo"><svg width="60" height="53" viewBox="0 0 45 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M31.5791 0L28.9072 9.00684H23.624L23.6182 9.00195C23.0096 9.00195 22.1301 9.09608 21.6543 9.26758C20.5036 9.68252 19.7232 10.6006 19.3193 11.9561L18.9375 13.2402H25.9639L23.292 22.2471H16.2656L11.0488 39.8359H0L5.22266 22.2471H1.17871L3.85059 13.2402H7.89453L8.79688 10.2021C10.097 5.80934 12.8798 2.98241 15.9336 1.44434C17.8976 0.454012 19.7121 3.16975e-05 23.3965 0H31.5791ZM33.1729 39.8359H22.124L30.6113 11.2373H41.6592L33.1729 39.8359ZM42.3232 9.00781H31.2754L33.9473 0H44.9961L42.3232 9.00781Z" fill="white"/></svg></div>
+    <h1>Partner <span>with Fi</span></h1>
+    <p>Whether you're a vet, retailer, or distributor, let's work together. Tell us about your business.</p>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-section">
+    <div class="form-card">
+
+      <!-- The Form -->
+      <form id="partnerForm" novalidate>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullName">Full Name <span class="required">*</span></label>
+          <input type="text" id="fullName" name="fullName" placeholder="Jane Smith" required>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="jane@business.com" required>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+        </div>
+
+        <!-- Business Name -->
+        <div class="form-group">
+          <label for="businessName">Business Name <span class="required">*</span></label>
+          <input type="text" id="businessName" name="businessName" placeholder="Your business name" required>
+        </div>
+
+        <!-- Website -->
+        <div class="form-group">
+          <label for="website">Website</label>
+          <input type="url" id="website" name="website" placeholder="https://yourbusiness.com">
+        </div>
+
+        <!-- Partner Type -->
+        <div class="form-group">
+          <label for="partnerType">What type of partner are you? <span class="required">*</span></label>
+          <select id="partnerType" name="partnerType" required>
+            <option value="" disabled selected>Select partner type...</option>
+            <option value="vet">Veterinary Practice</option>
+            <option value="retail">Retail Store</option>
+            <option value="wholesale">Wholesale / Distributor</option>
+            <option value="influencer">Influencer / Content Creator</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <!-- === VET CONDITIONAL === -->
+        <div class="conditional-section" id="vetFields">
+          <div class="section-label">Veterinary Details</div>
+
+          <div class="form-group">
+            <label for="clinicName">Clinic / Hospital Name</label>
+            <input type="text" id="clinicName" name="clinicName" placeholder="Happy Paws Veterinary Clinic">
+          </div>
+
+          <div class="form-group">
+            <label for="vetCount">Number of veterinarians on staff</label>
+            <input type="number" id="vetCount" name="vetCount" placeholder="e.g. 4" min="1">
+          </div>
+
+          <div class="form-group">
+            <label>What are you interested in?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="vetInterest" value="reselling"><span>Reselling</span></label>
+              <label><input type="radio" name="vetInterest" value="referring"><span>Referring clients</span></label>
+              <label><input type="radio" name="vetInterest" value="both"><span>Both</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- === RETAIL CONDITIONAL === -->
+        <div class="conditional-section" id="retailFields">
+          <div class="section-label">Retail Details</div>
+
+          <div class="form-group">
+            <label for="storeName">Store Name</label>
+            <input type="text" id="storeName" name="storeName" placeholder="Your store name">
+          </div>
+
+          <div class="form-group">
+            <label for="locationCount">Number of locations</label>
+            <input type="number" id="locationCount" name="locationCount" placeholder="e.g. 3" min="1">
+          </div>
+
+          <div class="form-group">
+            <label>How do you sell?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="retailChannel" value="online"><span>Online</span></label>
+              <label><input type="radio" name="retailChannel" value="in-store"><span>In-store</span></label>
+              <label><input type="radio" name="retailChannel" value="both"><span>Both</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- === WHOLESALE CONDITIONAL === -->
+        <div class="conditional-section" id="wholesaleFields">
+          <div class="section-label">Wholesale Details</div>
+
+          <div class="form-group">
+            <label for="distributorName">Company / Distributor Name</label>
+            <input type="text" id="distributorName" name="distributorName" placeholder="Your distribution company">
+          </div>
+
+          <div class="form-group">
+            <label for="monthlyVolume">Estimated monthly unit volume</label>
+            <input type="text" id="monthlyVolume" name="monthlyVolume" placeholder="e.g. 100-500 units">
+          </div>
+
+          <div class="form-group">
+            <label for="territories">Regions / territories you cover</label>
+            <input type="text" id="territories" name="territories" placeholder="e.g. Northeast US, California">
+          </div>
+        </div>
+
+        <!-- === INFLUENCER CONDITIONAL === -->
+        <div class="conditional-section" id="influencerFields">
+          <div class="section-label">Influencer Details</div>
+
+          <div class="form-group">
+            <label for="socialHandle">Primary social media handle</label>
+            <input type="text" id="socialHandle" name="socialHandle" placeholder="@yourhandle">
+          </div>
+
+          <div class="form-group">
+            <label for="platform">Primary platform</label>
+            <select id="platform" name="platform">
+              <option value="" disabled selected>Select platform...</option>
+              <option value="instagram">Instagram</option>
+              <option value="tiktok">TikTok</option>
+              <option value="youtube">YouTube</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="followerCount">Approximate follower count</label>
+            <input type="text" id="followerCount" name="followerCount" placeholder="e.g. 25K">
+          </div>
+        </div>
+
+        <!-- === OTHER CONDITIONAL === -->
+        <div class="conditional-section" id="otherFields">
+          <div class="section-label">Tell Us More</div>
+
+          <div class="form-group">
+            <label for="partnerDescription">Describe the type of partnership you're interested in</label>
+            <textarea id="partnerDescription" name="partnerDescription" placeholder="Tell us about your business or idea..."></textarea>
+          </div>
+        </div>
+
+        <!-- What are you looking for? -->
+        <div class="form-group">
+          <label for="lookingFor">What are you looking for from Fi? <span class="required">*</span></label>
+          <textarea id="lookingFor" name="lookingFor" placeholder="Tell us about your goals and what you'd like from a partnership with Fi..." required></textarea>
+        </div>
+
+        <!-- Additional Notes -->
+        <div class="form-group">
+          <label for="notes">Additional notes</label>
+          <textarea id="notes" name="notes" placeholder="Anything else you'd like us to know?" style="min-height: 70px;"></textarea>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="btn-text">Submit Partnership Inquiry</span>
+          <div class="spinner"></div>
+        </button>
+
+      </form>
+
+      <!-- Success State -->
+      <div class="form-status" id="successStatus">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><polyline points="6 12 10 16 18 8"/></svg>
+        </div>
+        <h2>We got your inquiry!</h2>
+        <p>Someone from the Fi partnerships team will be in touch soon.</p>
+      </div>
+
+      <!-- Error State -->
+      <div class="form-status error-status" id="errorStatus">
+        <div class="icon">&#9888;&#65039;</div>
+        <h2>Something went wrong</h2>
+        <p>Please try again or email us directly at partnerships@tryfi.com</p>
+        <button class="retry-btn" onclick="showForm()">Try Again</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <script>
+    // ========================================
+    // CONFIG: Replace with your Apps Script URL
+    // ========================================
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwADvX7nOuS7C_nac1DIWI9VITE-t2wGCwQdNWGnQiSObUkChQXkvH1T2x_XvVQWwZt/exec';
+
+    // === DOM Refs ===
+    const form = document.getElementById('partnerForm');
+    const partnerType = document.getElementById('partnerType');
+    const submitBtn = document.getElementById('submitBtn');
+    const successStatus = document.getElementById('successStatus');
+    const errorStatus = document.getElementById('errorStatus');
+
+    const conditionalSections = {
+      vet: document.getElementById('vetFields'),
+      retail: document.getElementById('retailFields'),
+      wholesale: document.getElementById('wholesaleFields'),
+      influencer: document.getElementById('influencerFields'),
+      other: document.getElementById('otherFields'),
+    };
+
+    // === Conditional Fields ===
+    partnerType.addEventListener('change', () => {
+      const selected = partnerType.value;
+      Object.entries(conditionalSections).forEach(([key, el]) => {
+        el.classList.toggle('active', key === selected);
+        // Disable hidden inputs so they don't submit
+        el.querySelectorAll('input, select, textarea').forEach(input => {
+          input.disabled = key !== selected;
+        });
+      });
+    });
+
+    // Initialize all conditional inputs as disabled
+    Object.values(conditionalSections).forEach(el => {
+      el.querySelectorAll('input, select, textarea').forEach(input => {
+        input.disabled = true;
+      });
+    });
+
+    // === Form Submit ===
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Basic validation
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      // Collect data
+      const formData = new FormData(form);
+      const data = {};
+      formData.forEach((value, key) => { data[key] = value; });
+      data.submittedAt = new Date().toISOString();
+
+      // Loading state
+      submitBtn.classList.add('loading');
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors', // Apps Script doesn't support CORS preflight
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+
+        // With no-cors, we can't read the response, so assume success
+        form.style.display = 'none';
+        successStatus.classList.add('visible');
+      } catch (err) {
+        form.style.display = 'none';
+        errorStatus.classList.add('visible');
+        console.error('Submission error:', err);
+      }
+    });
+
+    // === Show form again (retry) ===
+    function showForm() {
+      errorStatus.classList.remove('visible');
+      form.style.display = 'block';
+      submitBtn.classList.remove('loading');
+      submitBtn.disabled = false;
+    }
+  </script>
+
+</body>
+</html>
